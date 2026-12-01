@@ -8,6 +8,78 @@ app_license = "mit"
 # Apps
 # ------------------
 
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["dt", "in", [
+                "Purchase Order",
+                "Purchase Order Item",
+                "Purchase Receipt",
+                "Purchase Receipt Item",
+                "Purchase Invoice",
+                "Purchase Invoice Item",
+                "Sales Order",
+                "Sales Order Item",
+                "Sales Invoice",
+                "Sales Invoice Item",
+                "Delivery Note",
+                "Delivery Note Item"
+                
+            ]]
+        ]
+    },
+    {
+        "dt": "Property Setter",
+        "filters": [
+            ["doc_type", "in", [
+                "Purchase Order",
+                "Purchase Order Item",
+                "Purchase Receipt",
+                "Purchase Receipt Item",
+                "Purchase Invoice",
+                "Purchase Invoice Item",
+                "Sales Order",
+                "Sales Order Item",
+                "Sales Invoice",
+                "Sales Invoice Item",
+                "Delivery Note",
+                "Delivery Note Item"
+            ]]
+        ]
+    }
+]
+
+
+doctype_js = {
+    "Purchase Order": "public/js/purchase_order.js",
+    "Purchase Receipt": "public/js/purchase_receipt.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js",
+    "Sales Order": "public/js/sales_order.js",
+    "Sales Invoice": "public/js/sales_invoice.js",
+    "Delivery Note": "public/js/delivery_note.js",
+
+}
+
+# doc_events = {
+#     "Purchase Order": {
+#         "validate": "landed_cost_calculation.overrides.purchase_order.update_service_charge_amount"
+#     }
+# }
+
+override_doctype_class = {
+    "Purchase Order": "landed_cost_calculation.overrides.purchase_order.CustomPurchaseOrder",
+    "Purchase Receipt": "landed_cost_calculation.overrides.purchase_order.CustomPurchaseReceipt",
+    "Purchase Invoice": "landed_cost_calculation.overrides.purchase_order.CustomPurchaseInvoice",
+    "Sales Order": "landed_cost_calculation.overrides.purchase_order.CustomSalesOrder",
+    "Sales Invoice": "landed_cost_calculation.overrides.purchase_order.CustomSalesInvoice",
+    "Delivery Note": "landed_cost_calculation.overrides.purchase_order.CustomDeliveryNote"
+
+
+
+}
+
+
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
