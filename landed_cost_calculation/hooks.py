@@ -12,43 +12,17 @@ fixtures = [
     {
         "dt": "Custom Field",
         "filters": [
-            ["dt", "in", [
-                "Purchase Order",
-                "Purchase Order Item",
-                "Purchase Receipt",
-                "Purchase Receipt Item",
-                "Purchase Invoice",
-                "Purchase Invoice Item",
-                "Sales Order",
-                "Sales Order Item",
-                "Sales Invoice",
-                "Sales Invoice Item",
-                "Delivery Note",
-                "Delivery Note Item"
-                
-            ]]
+            ["fieldname", "=", "custom_service_charges"]
         ]
     },
     {
         "dt": "Property Setter",
         "filters": [
-            ["doc_type", "in", [
-                "Purchase Order",
-                "Purchase Order Item",
-                "Purchase Receipt",
-                "Purchase Receipt Item",
-                "Purchase Invoice",
-                "Purchase Invoice Item",
-                "Sales Order",
-                "Sales Order Item",
-                "Sales Invoice",
-                "Sales Invoice Item",
-                "Delivery Note",
-                "Delivery Note Item"
-            ]]
+            ["name", "like", "%custom_service_charges%"]
         ]
     }
 ]
+
 
 
 doctype_js = {
