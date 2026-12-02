@@ -8,17 +8,36 @@ app_license = "mit"
 # Apps
 # ------------------
 
+# fixtures = [
+#     {
+#         "dt": "Custom Field",
+#         "filters": [
+#             ["fieldname", "=", "custom_service_charges"]
+#         ]
+#     },
+#     {
+#         "dt": "Property Setter",
+#         "filters": [
+#             ["name", "like", "%custom_service_charges%"]
+#         ]
+#     }
+# ]
+
+
 fixtures = [
     {
         "dt": "Custom Field",
         "filters": [
-            ["fieldname", "=", "custom_service_charges"]
-        ]
-    },
-    {
-        "dt": "Property Setter",
-        "filters": [
-            ["name", "like", "%custom_service_charges%"]
+            ["fieldname", "=", "custom_service_charges"],
+            ["fieldtype", "=", "Table"],
+            ["dt", "in", [
+                "Purchase Order",
+                "Purchase Receipt",
+                "Purchase Invoice",
+                "Sales Order",
+                "Sales Invoice",
+                "Delivery Note"
+            ]]
         ]
     }
 ]
