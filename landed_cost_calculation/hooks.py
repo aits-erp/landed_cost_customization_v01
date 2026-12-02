@@ -23,13 +23,19 @@ app_license = "mit"
 #     }
 # ]
 
-
 fixtures = [
     {
         "dt": "Custom Field",
         "filters": [
-            ["fieldname", "=", "custom_service_charges"],
-            ["fieldtype", "=", "Table"],
+            ["fieldname", "in", [
+                "custom_other_charges",
+                "custom_other_charges_",
+                "custom_service_charges"
+            ]],
+            ["fieldtype", "in", [
+                "Section Break",
+                "Table"
+            ]],
             ["dt", "in", [
                 "Purchase Order",
                 "Purchase Receipt",
@@ -41,7 +47,6 @@ fixtures = [
         ]
     }
 ]
-
 
 
 doctype_js = {
