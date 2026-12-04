@@ -8,22 +8,35 @@ app_license = "mit"
 # Apps
 # ------------------
 
+
 # fixtures = [
 #     {
 #         "dt": "Custom Field",
 #         "filters": [
-#             ["fieldname", "=", "custom_service_charges"]
-#         ]
-#     },
-#     {
-#         "dt": "Property Setter",
-#         "filters": [
-#             ["name", "like", "%custom_service_charges%"]
+#             ["fieldname", "in", [
+#                 "custom_other_charges",
+#                 "custom_other_charges_",
+#                 "custom_service_charges"
+#             ]],
+#             ["fieldtype", "in", [
+#                 "Section Break",
+#                 "Table"
+#             ]],
+#             ["dt", "in", [
+#                 "Purchase Order",
+#                 "Purchase Receipt",
+#                 "Purchase Invoice",
+#                 "Sales Order",
+#                 "Sales Invoice",
+#                 "Delivery Note"
+#             ]]
 #         ]
 #     }
 # ]
 
+
 fixtures = [
+    # Existing fixtures: Parent DocType fields
     {
         "dt": "Custom Field",
         "filters": [
@@ -45,8 +58,24 @@ fixtures = [
                 "Delivery Note"
             ]]
         ]
+    },
+
+    # New fixtures: Item-level Service Charges Currency fields
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["name", "in", [
+                "Purchase Order Item-custom_service_charges",
+                "Purchase Receipt Item-custom_service_charges",
+                "Purchase Invoice Item-custom_service_charges",
+                "Sales Order Item-custom_service_charges",
+                "Sales Invoice Item-custom_service_charges",
+                "Delivery Note Item-custom_service_charges"
+            ]]
+        ]
     }
 ]
+
 
 
 doctype_js = {
@@ -77,6 +106,9 @@ override_doctype_class = {
 
 }
 
+app_include_js = [
+    "/assets/landed_cost_calculation/js/service_charge_currency.js"
+]
 
 # required_apps = []
 

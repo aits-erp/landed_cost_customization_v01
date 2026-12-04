@@ -9,7 +9,8 @@
   "section_break_qjak",
   "item_code",
   "amount",
-  "description"
+  "description",
+  "amended_from"
  ],
  "fields": [
   {
@@ -25,12 +26,23 @@
   {
    "fieldname": "amount",
    "fieldtype": "Currency",
-   "label": "Amount"
+   "label": "Amount",
+   "options": "currency"
   },
   {
    "fieldname": "description",
    "fieldtype": "Data",
    "label": "Description"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Purchase Order Other Charges",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
@@ -38,7 +50,7 @@
  "is_submittable": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-12-01 12:40:49.102162",
+ "modified": "2026-12-03 11:14:45.679969",
  "modified_by": "Administrator",
  "module": "Landed Cost Calculation",
  "name": "Purchase Order Other Charges",
